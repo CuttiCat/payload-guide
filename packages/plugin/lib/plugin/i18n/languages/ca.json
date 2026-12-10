@@ -1,0 +1,12 @@
+{
+  "navLabel": "Guia",
+  "contents": "Índex",
+  "empty": "La guia encara no té cap secció.",
+  "alerts": {
+    "note": "Nota",
+    "tip": "Consell",
+    "important": "Important",
+    "warning": "Advertència",
+    "caution": "Precaució"
+  }
+}

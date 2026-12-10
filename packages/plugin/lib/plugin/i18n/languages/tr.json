@@ -1,0 +1,12 @@
+{
+  "navLabel": "Kılavuz",
+  "contents": "İçindekiler",
+  "empty": "Kılavuzda henüz bölüm yok.",
+  "alerts": {
+    "note": "Not",
+    "tip": "İpucu",
+    "important": "Önemli",
+    "warning": "Uyarı",
+    "caution": "Dikkat"
+  }
+}

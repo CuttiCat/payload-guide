@@ -1,0 +1,12 @@
+{
+  "navLabel": "Vodič",
+  "contents": "Sadržaj",
+  "empty": "Vodič još nema odjeljaka.",
+  "alerts": {
+    "note": "Napomena",
+    "tip": "Savjet",
+    "important": "Važno",
+    "warning": "Upozorenje",
+    "caution": "Oprez"
+  }
+}

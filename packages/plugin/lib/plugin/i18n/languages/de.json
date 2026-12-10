@@ -1,0 +1,12 @@
+{
+  "navLabel": "Anleitung",
+  "contents": "Inhalt",
+  "empty": "Die Anleitung hat noch keine Abschnitte.",
+  "alerts": {
+    "note": "Hinweis",
+    "tip": "Tipp",
+    "important": "Wichtig",
+    "warning": "Warnung",
+    "caution": "Vorsicht"
+  }
+}

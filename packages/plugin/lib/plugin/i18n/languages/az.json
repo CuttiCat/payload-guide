@@ -1,0 +1,12 @@
+{
+  "navLabel": "Bələdçi",
+  "contents": "Mündəricat",
+  "empty": "Bələdçidə hələ bölmə yoxdur.",
+  "alerts": {
+    "note": "Qeyd",
+    "tip": "Məsləhət",
+    "important": "Vacib",
+    "warning": "Xəbərdarlıq",
+    "caution": "Ehtiyat"
+  }
+}

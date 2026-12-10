@@ -1,0 +1,12 @@
+{
+  "navLabel": "Veiledning",
+  "contents": "Innhold",
+  "empty": "Veiledningen har ingen avsnitt ennå.",
+  "alerts": {
+    "note": "Merk",
+    "tip": "Tips",
+    "important": "Viktig",
+    "warning": "Advarsel",
+    "caution": "Forsiktig"
+  }
+}

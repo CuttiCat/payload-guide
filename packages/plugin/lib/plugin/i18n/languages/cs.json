@@ -1,0 +1,12 @@
+{
+  "navLabel": "Průvodce",
+  "contents": "Obsah",
+  "empty": "Průvodce zatím nemá žádné oddíly.",
+  "alerts": {
+    "note": "Poznámka",
+    "tip": "Tip",
+    "important": "Důležité",
+    "warning": "Upozornění",
+    "caution": "Pozor"
+  }
+}

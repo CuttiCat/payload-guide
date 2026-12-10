@@ -1,0 +1,12 @@
+{
+  "navLabel": "Przewodnik",
+  "contents": "Spis treści",
+  "empty": "Przewodnik nie ma jeszcze sekcji.",
+  "alerts": {
+    "note": "Notatka",
+    "tip": "Wskazówka",
+    "important": "Ważne",
+    "warning": "Ostrzeżenie",
+    "caution": "Ostrożnie"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "navLabel": "가이드",
+  "contents": "목차",
+  "empty": "가이드에 아직 섹션이 없습니다.",
+  "alerts": {
+    "note": "참고",
+    "tip": "팁",
+    "important": "중요",
+    "warning": "경고",
+    "caution": "주의"
+  }
+}

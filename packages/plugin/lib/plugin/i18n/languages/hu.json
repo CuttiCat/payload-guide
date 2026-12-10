@@ -1,0 +1,12 @@
+{
+  "navLabel": "Útmutató",
+  "contents": "Tartalom",
+  "empty": "Az útmutatóban még nincs szakasz.",
+  "alerts": {
+    "note": "Megjegyzés",
+    "tip": "Tipp",
+    "important": "Fontos",
+    "warning": "Figyelmeztetés",
+    "caution": "Vigyázat"
+  }
+}

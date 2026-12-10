@@ -1,0 +1,12 @@
+{
+  "navLabel": "Juhend",
+  "contents": "Sisukord",
+  "empty": "Juhendis pole veel ühtegi jaotist.",
+  "alerts": {
+    "note": "Märkus",
+    "tip": "Nõuanne",
+    "important": "Tähtis",
+    "warning": "Hoiatus",
+    "caution": "Ettevaatust"
+  }
+}

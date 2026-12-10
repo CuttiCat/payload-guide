@@ -1,0 +1,12 @@
+{
+  "navLabel": "Vodnik",
+  "contents": "Vsebina",
+  "empty": "Vodnik še nima razdelkov.",
+  "alerts": {
+    "note": "Opomba",
+    "tip": "Nasvet",
+    "important": "Pomembno",
+    "warning": "Opozorilo",
+    "caution": "Previdno"
+  }
+}

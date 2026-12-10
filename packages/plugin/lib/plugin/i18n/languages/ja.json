@@ -1,0 +1,12 @@
+{
+  "navLabel": "ガイド",
+  "contents": "目次",
+  "empty": "ガイドにはまだセクションがありません。",
+  "alerts": {
+    "note": "注記",
+    "tip": "ヒント",
+    "important": "重要",
+    "warning": "警告",
+    "caution": "注意"
+  }
+}

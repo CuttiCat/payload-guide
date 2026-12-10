@@ -1,0 +1,12 @@
+{
+  "navLabel": "Guide",
+  "contents": "Innehåll",
+  "empty": "Guiden har inga avsnitt ännu.",
+  "alerts": {
+    "note": "Obs",
+    "tip": "Tips",
+    "important": "Viktigt",
+    "warning": "Varning",
+    "caution": "Försiktighet"
+  }
+}

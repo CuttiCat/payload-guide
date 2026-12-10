@@ -1,0 +1,12 @@
+{
+  "navLabel": "Hướng dẫn",
+  "contents": "Mục lục",
+  "empty": "Hướng dẫn chưa có mục nào.",
+  "alerts": {
+    "note": "Ghi chú",
+    "tip": "Mẹo",
+    "important": "Quan trọng",
+    "warning": "Cảnh báo",
+    "caution": "Thận trọng"
+  }
+}

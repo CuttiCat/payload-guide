@@ -1,0 +1,12 @@
+{
+  "navLabel": "Vadovas",
+  "contents": "Turinys",
+  "empty": "Vadove dar nėra skyrių.",
+  "alerts": {
+    "note": "Pastaba",
+    "tip": "Patarimas",
+    "important": "Svarbu",
+    "warning": "Įspėjimas",
+    "caution": "Atsargiai"
+  }
+}

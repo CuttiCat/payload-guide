@@ -1,0 +1,12 @@
+{
+  "navLabel": "Ghid",
+  "contents": "Cuprins",
+  "empty": "Ghidul nu are încă secțiuni.",
+  "alerts": {
+    "note": "Notă",
+    "tip": "Sfat",
+    "important": "Important",
+    "warning": "Avertisment",
+    "caution": "Atenție"
+  }
+}

@@ -1,0 +1,78 @@
+@layer payload-default {
+  .cutticat-guide__layout {
+    margin-top: calc(var(--base) * 1.5);
+    display: grid;
+    gap: calc(var(--base) * 2);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    .cutticat-guide__layout {
+      grid-template-columns: 14rem minmax(0, 1fr);
+    }
+
+    .cutticat-guide__toc {
+      align-self: start;
+      position: sticky;
+      top: calc(var(--app-header-height, 3.5rem) + var(--base));
+    }
+  }
+
+  .cutticat-guide__toc ol {
+    display: grid;
+    gap: calc(var(--base) / 2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cutticat-guide__toc a {
+    color: var(--theme-elevation-800);
+    text-decoration: none;
+  }
+
+  .cutticat-guide__toc a:hover {
+    color: var(--theme-text);
+  }
+
+  .cutticat-guide__sections {
+    max-width: 48rem;
+  }
+
+  .cutticat-guide__section {
+    border-bottom: 1px solid var(--theme-elevation-100);
+    padding-bottom: calc(var(--base) * 2);
+    margin-bottom: calc(var(--base) * 2);
+    scroll-margin-top: calc(var(--app-header-height, 3.5rem) + var(--base));
+  }
+
+  /* Footnotes and their back links are anchors too */
+  .cutticat-guide__section [id] {
+    scroll-margin-top: calc(var(--app-header-height, 3.5rem) + var(--base));
+  }
+
+  .cutticat-guide__summary {
+    color: var(--theme-elevation-800);
+  }
+
+  .cutticat-guide__section > * {
+    margin-block: 0;
+  }
+
+  .cutticat-guide__section > * + * {
+    margin-top: var(--base);
+  }
+
+  .cutticat-guide__section > h2 + .cutticat-guide__summary {
+    margin-top: calc(var(--base) / 4);
+  }
+
+  .cutticat-guide__section ol,
+  .cutticat-guide__section ul {
+    padding-inline-start: calc(var(--base) * 1.5);
+  }
+
+  .cutticat-guide__section li + li {
+    margin-top: calc(var(--base) / 4);
+  }
+}

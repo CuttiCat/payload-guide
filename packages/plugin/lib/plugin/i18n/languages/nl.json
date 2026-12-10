@@ -1,0 +1,12 @@
+{
+  "navLabel": "Handleiding",
+  "contents": "Inhoud",
+  "empty": "De handleiding heeft nog geen secties.",
+  "alerts": {
+    "note": "Opmerking",
+    "tip": "Tip",
+    "important": "Belangrijk",
+    "warning": "Waarschuwing",
+    "caution": "Let op"
+  }
+}

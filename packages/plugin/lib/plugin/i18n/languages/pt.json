@@ -1,0 +1,12 @@
+{
+  "navLabel": "Guia",
+  "contents": "Sumário",
+  "empty": "O guia ainda não tem seções.",
+  "alerts": {
+    "note": "Nota",
+    "tip": "Dica",
+    "important": "Importante",
+    "warning": "Aviso",
+    "caution": "Cuidado"
+  }
+}

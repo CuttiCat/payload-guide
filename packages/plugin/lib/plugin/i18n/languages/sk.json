@@ -1,0 +1,12 @@
+{
+  "navLabel": "Sprievodca",
+  "contents": "Obsah",
+  "empty": "Sprievodca zatiaľ nemá žiadne časti.",
+  "alerts": {
+    "note": "Poznámka",
+    "tip": "Tip",
+    "important": "Dôležité",
+    "warning": "Upozornenie",
+    "caution": "Pozor"
+  }
+}

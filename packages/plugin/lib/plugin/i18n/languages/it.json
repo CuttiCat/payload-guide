@@ -1,0 +1,12 @@
+{
+  "navLabel": "Guida",
+  "contents": "Indice",
+  "empty": "La guida non ha ancora sezioni.",
+  "alerts": {
+    "note": "Nota",
+    "tip": "Suggerimento",
+    "important": "Importante",
+    "warning": "Avviso",
+    "caution": "Attenzione"
+  }
+}

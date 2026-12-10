@@ -1,0 +1,103 @@
+{
+  "name": "@cutticat/payload-guide",
+  "publishConfig": {
+    "access": "public"
+  },
+  "version": "0.1.0",
+  "description": "Admin guide for Payload CMS editors, written in Markdown files next to the code",
+  "author": "Maksim Victorovich Fomin",
+  "repository": {
+    "type": "git",
+    "url": "https://gitflic.ru/project/cutticat-npm/payload-guide"
+  },
+  "homepage": "https://cutticat.com",
+  "keywords": [
+    "payload",
+    "payloadcms",
+    "plugin",
+    "guide",
+    "help",
+    "markdown",
+    "admin",
+    "cutticat"
+  ],
+  "type": "module",
+  "imports": {
+    "#/*": "./lib/*",
+    "#tests/*": "./tests/*"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "scripts": {
+    "prepack": "cp ../../LICENSE.txt LICENSE.txt && md-url-map pack",
+    "postpack": "md-url-map restore",
+    "build": "tsc -p ./tsconfig.build.json && tsdown",
+    "typecheck": "tsc",
+    "test": "tsc && node --test --test-concurrency=1 --test-force-exit \"./tests/**/*.test.ts\"",
+    "test:watch": "node --test --test-concurrency=1 --watch \"./tests/**/*.test.ts\"",
+    "test:coverage": "node --test --test-concurrency=1 --test-force-exit --experimental-test-coverage \"./tests/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@cutticat/frontmatter": "^1.0.0",
+    "@cutticat/fs-extras": "^3.1.0",
+    "@cutticat/payload-i18n": "^2.0.0",
+    "@cutticat/types": "^2.3.0",
+    "@types/hast": "^3.0.5",
+    "hast-util-is-element": "^3.0.0",
+    "hast-util-to-jsx-runtime": "^2.3.7",
+    "hast-util-whitespace": "^3.0.0",
+    "mdast-util-to-hast": "^13.2.2",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cutticat/md-url-map": "^2.1.0",
+    "@payloadcms/db-sqlite": "3.88.0",
+    "@payloadcms/next": "3.88.0",
+    "@payloadcms/translations": "3.88.0",
+    "@payloadcms/ui": "3.88.0",
+    "@tsdown/css": "0.23.7",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.2.14",
+    "hast-util-to-html": "^9.0.7",
+    "next": "16.3.0",
+    "payload": "3.88.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "rolldown": "1.3.2",
+    "tsdown": "0.23.7",
+    "typescript": "^7.0.2"
+  },
+  "peerDependencies": {
+    "@payloadcms/next": ">=3.88.0 <4.0.0",
+    "@payloadcms/translations": ">=3.88.0 <4.0.0",
+    "@payloadcms/ui": ">=3.88.0 <4.0.0",
+    "next": ">=15.0.0",
+    "payload": ">=3.88.0 <4.0.0",
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.mjs"
+    },
+    "./components/server": {
+      "types": "./dist/components/server/index.d.mts",
+      "import": "./dist/components/server/index.mjs",
+      "default": "./dist/components/server/index.mjs"
+    }
+  },
+  "files": [
+    "dist/**/*"
+  ],
+  "license": "MIT"
+}

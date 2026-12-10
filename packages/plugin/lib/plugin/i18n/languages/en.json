@@ -1,0 +1,12 @@
+{
+  "navLabel": "Guide",
+  "contents": "Contents",
+  "empty": "The guide has no sections yet.",
+  "alerts": {
+    "note": "Note",
+    "tip": "Tip",
+    "important": "Important",
+    "warning": "Warning",
+    "caution": "Caution"
+  }
+}

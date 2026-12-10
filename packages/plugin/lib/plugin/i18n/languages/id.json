@@ -1,0 +1,12 @@
+{
+  "navLabel": "Panduan",
+  "contents": "Daftar isi",
+  "empty": "Panduan belum memiliki bagian.",
+  "alerts": {
+    "note": "Catatan",
+    "tip": "Tips",
+    "important": "Penting",
+    "warning": "Peringatan",
+    "caution": "Perhatian"
+  }
+}

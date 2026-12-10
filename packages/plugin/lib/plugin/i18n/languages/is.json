@@ -1,0 +1,12 @@
+{
+  "navLabel": "Leiðbeiningar",
+  "contents": "Efnisyfirlit",
+  "empty": "Engir kaflar eru enn í leiðbeiningunum.",
+  "alerts": {
+    "note": "Athugið",
+    "tip": "Ábending",
+    "important": "Mikilvægt",
+    "warning": "Viðvörun",
+    "caution": "Varúð"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "navLabel": "Rokasgrāmata",
+  "contents": "Saturs",
+  "empty": "Rokasgrāmatā vēl nav sadaļu.",
+  "alerts": {
+    "note": "Piezīme",
+    "tip": "Padoms",
+    "important": "Svarīgi",
+    "warning": "Brīdinājums",
+    "caution": "Uzmanību"
+  }
+}
