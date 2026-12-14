@@ -10,7 +10,7 @@ export type VariablesGuidePreprocessorOptions = FullyUndefinable<{
    * Values by name. A name without a value, or with `undefined`, is unknown. Defaults to
    * `process.env`, read on every call, so the guide can show `{{ CUTTICAT_PUBLIC_URL }}`.
    */
-  variables: Readonly<Record<string, string | undefined>>
+  variables: Record<string, string | undefined>
 }>
 
 /**
@@ -42,7 +42,7 @@ export class VariablesGuidePreprocessor implements GuidePreprocessor {
   /**
    * @param options - Variables; `process.env` by default.
    */
-  constructor({ variables = process.env }: VariablesGuidePreprocessorOptions = {}) {
+  constructor({ variables = process.env }: DeepReadonly<VariablesGuidePreprocessorOptions> = {}) {
     this.#variables = variables
   }
 
