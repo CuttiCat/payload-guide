@@ -3,6 +3,7 @@ import { test } from "node:test"
 import type { AssertEqual } from "@cutticat/types"
 import {
   FrontmatterFilesGuideReader,
+  type GuidePreprocessor,
   type GuideReader,
   type GuideRenderer,
   MarkdownGuideRenderer,
@@ -23,6 +24,7 @@ import { temporaryGuide } from "#tests/fixtures/temporary.ts"
 export type PluginOptionsCases = [
   AssertEqual<SanitizedPluginOptions["reader"], GuideReader>,
   AssertEqual<SanitizedPluginOptions["renderer"], GuideRenderer>,
+  AssertEqual<SanitizedPluginOptions["preprocessor"], GuidePreprocessor | undefined>,
   AssertEqual<SanitizedPluginOptions["access"], { guide: AccessRule; section: SectionAccessRule }>,
   AssertEqual<SanitizedPluginOptions["access"], SanitizedPluginAccess>,
   AssertEqual<PluginOptions["access"], PluginAccess | undefined>,
@@ -34,6 +36,7 @@ export type PluginOptionsCases = [
 
 const reader: GuideReader = { read: async () => ({ sections: [], problems: [] }) }
 const renderer: GuideRenderer = { render: () => ({ type: "root", children: [] }) }
+const preprocessor: GuidePreprocessor = { preprocess: () => ({ sections: [], problems: [] }) }
 
 // @ts-expect-error -- `dirs` and `reader` together
 const _both: PluginOptions = { dirs: ["guide"], reader }
@@ -56,8 +59,9 @@ test("PluginOptionsSchema turns dirs into a reader of .md files", async t => {
 })
 
 test("PluginOptionsSchema fills every default", () => {
-  const { renderer, access } = PluginOptionsSchema.parse({ reader })
+  const { preprocessor, renderer, access } = PluginOptionsSchema.parse({ reader })
 
+  assert.equal(preprocessor, undefined)
   assert.ok(renderer instanceof MarkdownGuideRenderer)
   assert.deepEqual(access, { guide: true, section: true })
   assert.deepEqual(PluginOptionsSchema.parse({ reader, access: { guide: false } }).access, {
@@ -66,12 +70,18 @@ test("PluginOptionsSchema fills every default", () => {
   })
 })
 
-test("PluginOptionsSchema keeps a reader, a renderer and access functions as they are", () => {
+test("PluginOptionsSchema keeps the implementations and access functions as they are", () => {
   const guide = () => true
   const section = ({ sectionId }: { sectionId: string }) => sectionId !== "server"
-  const options = PluginOptionsSchema.parse({ reader, renderer, access: { guide, section } })
+  const options = PluginOptionsSchema.parse({
+    reader,
+    preprocessor,
+    renderer,
+    access: { guide, section },
+  })
 
   assert.equal(options.reader, reader)
+  assert.equal(options.preprocessor, preprocessor)
   assert.equal(options.renderer, renderer)
   assert.equal(options.access.guide, guide)
   assert.equal(options.access.section, section)
@@ -104,9 +114,10 @@ test("PluginOptionsSchema names the shapes of a section rule it rejects", () => 
   assert.match(String(result.error?.message), /a map of section ids/)
 })
 
-test("PluginOptionsSchema rejects a reader or renderer without its method", () => {
+test("PluginOptionsSchema rejects an implementation without its method", () => {
   assert.equal(PluginOptionsSchema.safeParse({ reader: {} }).success, false)
   assert.equal(PluginOptionsSchema.safeParse({ reader, renderer: { read() {} } }).success, false)
+  assert.equal(PluginOptionsSchema.safeParse({ reader, preprocessor: {} }).success, false)
 })
 
 test("PluginOptionsSchema rejects unknown keys", () => {

@@ -1,6 +1,7 @@
 import { z } from "zod"
 import {
   FrontmatterFilesGuideReader,
+  type GuidePreprocessor,
   type GuideReader,
   type GuideRenderer,
   MarkdownGuideRenderer,
@@ -15,6 +16,11 @@ import { PluginAccessSchema } from "#/plugin/access/index.ts"
  */
 export const PluginOptionsSchema = z
   .strictObject({
+    /**
+     * What changes section text between reading and rendering, such as a
+     * `VariablesGuidePreprocessor`. None by default: the text goes to the renderer as read.
+     */
+    preprocessor: implementationSchema<GuidePreprocessor>("preprocess").optional(),
     /** How a section body turns into a tree. Defaults to a {@link MarkdownGuideRenderer}. */
     renderer: implementationSchema<GuideRenderer>("render").default(
       () => new MarkdownGuideRenderer()
@@ -50,7 +56,9 @@ export const PluginOptionsSchema = z
         ? FrontmatterFilesGuideReader.byExtensions({ dirs: options.dirs, extensions: [".md"] })
         : options.reader
 
-    return { reader, renderer: options.renderer, access: options.access }
+    const { preprocessor, renderer, access } = options
+
+    return { reader, preprocessor, renderer, access }
   })
 
 /** Options for {@link guidePlugin} as the user writes them. */

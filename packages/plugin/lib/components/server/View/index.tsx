@@ -31,8 +31,9 @@ export type ViewProps = AdminViewServerProps
  * contents on the side. Sections are not collapsible, so the browser's find works on the whole
  * guide. A section missing in the admin language comes from the admin fallback language.
  *
- * Sections are read on every view. What the reader skipped, a section the renderer failed on and
- * what does not fit together (a language the admin panel lacks, an `access.section` key without a
+ * Sections are read, and preprocessed when the options have a preprocessor, on every view. What
+ * the reader or the preprocessor reported, a section the renderer failed on and what does not
+ * fit together (a language the admin panel lacks, an `access.section` key without a
  * section) go to the Payload log as a warning while the rest of the guide still shows. A viewer
  * for whom the guide is closed gets the admin 404. Custom admin views skip Payload's sign-in
  * redirect, so the view redirects to sign-in itself; the redirect keeps the guide path but not
@@ -52,11 +53,12 @@ export const View: FC<ViewProps> = async ({
 
   if (!permissions.canAccessAdmin) redirectUnauthorized(req)
 
-  const { access, reader, renderer } = readPluginOptions(payload.config)
+  const { access, reader, preprocessor, renderer } = readPluginOptions(payload.config)
 
   if (!(await canReadGuide({ rule: access.guide, req }))) notFound()
 
-  const guide = await reader.read()
+  const readGuide = await reader.read()
+  const guide = preprocessor == null ? readGuide : preprocessor.preprocess(readGuide, { req })
   const problems = [
     ...guide.problems,
     ...consistencyProblems({

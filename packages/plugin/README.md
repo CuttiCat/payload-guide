@@ -206,6 +206,33 @@ guidePlugin({
 })
 ```
 
+### `preprocessor`
+
+Changes section text between reading and rendering. None by default. `VariablesGuidePreprocessor`
+fills in `{{ NAME }}` from `process.env`, so a template guide shows the address of each site:
+
+```typescript
+import { guidePlugin, VariablesGuidePreprocessor } from "@cutticat/payload-guide"
+
+guidePlugin({ dirs, preprocessor: new VariablesGuidePreprocessor() })
+```
+
+```markdown
+The admin panel opens at `{{ CUTTICAT_PUBLIC_URL }}/admin`.
+```
+
+- Variables work in the title, the summary and the body. A name is Latin letters, digits and
+  `_`; spaces inside the braces are optional
+- The value goes in before the Markdown is parsed, so it may hold Markdown
+- An unknown name, or a variable without a value, stays in the text and goes to the log with the
+  other problems
+- `process.env` is read on every page view. Pass `variables` to use other values:
+  `new VariablesGuidePreprocessor({ variables: { siteName: "Pulse" } })`
+
+Every variable of `process.env` can reach the page, secrets included, so this suits guide files
+that developers write. With a `reader` whose content editors write, pass only the variables they
+may show.
+
 ### Languages
 
 The nav label, the page copy ("Guide", "Contents", the empty-state line) and the alert titles ship
@@ -255,8 +282,8 @@ this is not checked.
 ## Other sources and formats
 
 `dirs` is a shortcut for `FrontmatterFilesGuideReader.byExtensions({ dirs, extensions: [".md"] })`.
-Pass `reader` instead of `dirs` to read sections from elsewhere, and `renderer` to turn their
-bodies into a tree another way:
+Pass `reader` instead of `dirs` to read sections from elsewhere, `preprocessor` to change their
+text, and `renderer` to turn their bodies into a tree another way:
 
 ```typescript
 import { FrontmatterFilesGuideReader, guidePlugin } from "@cutticat/payload-guide"
@@ -269,12 +296,15 @@ guidePlugin({
 - **`GuideReader`** — `read({ signal })` returns every section of every language and the problems
   it skipped. It throws only when the signal aborts, so one broken file never takes the page down.
   The view skips a section the renderer throws on and logs it with the problems
+- **`GuidePreprocessor`** — `preprocess(guide, { req })` returns a new guide for the viewer of
+  `req`: processed sections, and the reader's problems followed by its own. Like a reader, it
+  reports content problems instead of throwing
 - **`GuideRenderer`** — `render(section, context)` returns a [hast](https://github.com/syntax-tree/hast)
   tree. Guide constructs are custom elements described by `GuideElements` (`guide-alert`,
   `guide-actions`, `guide-action`); `MarkdownGuideRenderer` is the default
 
 The same pieces work outside the admin, say to render the guide in a test or on another page:
-`readPluginOptions(config)` returns the reader, the renderer and the access rules,
+`readPluginOptions(config)` returns the reader, the preprocessor, the renderer and the access rules,
 `selectSections` picks the sections of one language, `canReadGuide` and `canReadSection` check
 access, and `GuideSectionContent` from `/components/server` renders a tree in React. Keep the
 plugin in the config even then: it applies the translations that the alert titles come from.
@@ -286,7 +316,7 @@ plugin in the config even then: it applies the translations that the alert title
 | Export | Description |
 | --- | --- |
 | `guidePlugin(options)` | Payload plugin: view at `<routes.admin>/guide`, nav link, options in `config.custom` |
-| `PluginOptions` | Options as you write them: `dirs` or `reader`, `renderer`, `access` |
+| `PluginOptions` | Options as you write them: `dirs` or `reader`, `preprocessor`, `renderer`, `access` |
 | `SanitizedPluginOptions` | Options with defaults filled and `dirs` turned into a reader |
 | `PluginOptionsSchema` | zod schema from `PluginOptions` to `SanitizedPluginOptions` |
 | `storePluginOptions(options, config)` | Checks options and stores them in `config.custom` |
@@ -326,6 +356,8 @@ Each type has a zod schema next to it: `PluginAccessSchema`, `AccessRuleSchema` 
 | `FrontmatterFilesGuideReader` | The files reader; options `FrontmatterFilesGuideReaderOptions` |
 | `FrontmatterFilesGuideReaderByExtensionsOptions` | Options of `byExtensions`: `dirs`, `extensions` |
 | `FindFilesInDir` | `find` of the files reader, from `@cutticat/fs-extras` |
+| `GuidePreprocessor`, `GuidePreprocessContext` | What changes section text before rendering; its `{ req }` |
+| `VariablesGuidePreprocessor` | Fills in `{{ NAME }}`; options `VariablesGuidePreprocessorOptions` |
 | `GuideRenderer`, `MarkdownGuideRenderer` | How a body turns into a tree; the GFM renderer |
 | `GuideElements` | Guide elements of the tree and their properties |
 | `GuideRenderContext`, `guideRenderContext` | Per-request input of a renderer; built from an admin page |
