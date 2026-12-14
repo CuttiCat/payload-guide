@@ -10,7 +10,7 @@ working. This plugin reads plain Markdown files instead, shows them on one page 
 language, and lets a site built from a template replace or hide template sections without touching
 template files.
 
-![Guide page](https://gitflic.ru/project/cutticat-npm/payload-guide/blob/raw?file=packages%2Fplugin%2Fscreenshots%2Fview.png)
+![Guide page](./screenshots/view.png)
 
 | Where | What to call |
 | --- | --- |

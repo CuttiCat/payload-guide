@@ -74,8 +74,8 @@ reaches the client bundle: the guide has no client components of its own and use
     - `fixtures/temporary.ts` — `temporaryGuide`: a guide directory removed after the test
   - `dist/` — build artifacts (generated, not committed)
   - `documents/` — package STRUCTURE and SCRIPTS (not published; `files` is `dist/**` only)
-  - `screenshots/` — guide page shown in the README through its GitFlic raw URL, so npm shows it
-    too (not published)
+  - `screenshots/` — guide page linked from the README (not published; `md-url-map pack` points
+    the link at the GitFlic raw file in the packed README)
   - `README.md` — npm package readme
   - `.gitignore` — ignores the packed `LICENSE.txt`
   - `LICENSE.txt` — copied from the git root at `prepack` (gitignored)
