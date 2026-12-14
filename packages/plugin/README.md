@@ -137,10 +137,11 @@ that document, the create permission and other admin paths (`account`) are not c
 
 Every guide directory is read on every page view, so an edited file shows up on reload. Whatever
 cannot be shown is skipped, and the rest of the guide still shows: a file with bad frontmatter or
-a name that is not an id, an unreadable directory, a section the renderer fails on. Each goes to
-the Payload log in one `Guide problems` warning, together with what no single file shows: a
-language directory the admin panel does not have (`eng/` instead of `en/`) and an
-`access.section` key that names no section.
+a name that is not an id, an unreadable directory, a template error of a
+[preprocessor](#preprocessor), a section the renderer fails on. Each goes to the Payload log in
+one `Guide problems` warning, together with what no single file shows: a language directory the
+admin panel does not have (`eng/` instead of `en/`) and an `access.section` key that names no
+section.
 
 ## Configuration
 
@@ -208,8 +209,18 @@ guidePlugin({
 
 ### `preprocessor`
 
-Changes section text between reading and rendering. None by default. `VariablesGuidePreprocessor`
-fills in `{{ NAME }}` from `process.env`, so a template guide shows the address of each site:
+Changes section text between reading and rendering, in the title, the summary and the body. None
+by default. Two come with the plugin, both reading `process.env` on every page view by default:
+
+- `VariablesGuidePreprocessor` fills in `{{ NAME }}`. No dependencies, nothing else to learn
+- `HandlebarsGuidePreprocessor` runs the text through [Handlebars](https://handlebarsjs.com):
+  nested data, conditions, your helpers and partials
+
+Every variable of `process.env` can reach the page, secrets included, so both suit guide files
+that developers write. With a `reader` whose content editors write, pass only the data they may
+show.
+
+#### Variables
 
 ```typescript
 import { guidePlugin, VariablesGuidePreprocessor } from "@cutticat/payload-guide"
@@ -221,17 +232,58 @@ guidePlugin({ dirs, preprocessor: new VariablesGuidePreprocessor() })
 The admin panel opens at `{{ CUTTICAT_PUBLIC_URL }}/admin`.
 ```
 
-- Variables work in the title, the summary and the body. A name is Latin letters, digits and
-  `_`; spaces inside the braces are optional
+- A name is Latin letters, digits and `_`; spaces inside the braces are optional
 - The value goes in before the Markdown is parsed, so it may hold Markdown
 - An unknown name, or a variable without a value, stays in the text and goes to the log with the
   other problems
-- `process.env` is read on every page view. Pass `variables` to use other values:
+- Pass `variables` to use other values:
   `new VariablesGuidePreprocessor({ variables: { siteName: "Pulse" } })`
 
-Every variable of `process.env` can reach the page, secrets included, so this suits guide files
-that developers write. With a `reader` whose content editors write, pass only the variables they
-may show.
+#### Handlebars
+
+The data is `process.env` by default, so `{{ SITE_URL }}` works as with
+`VariablesGuidePreprocessor`. `data` replaces it: an object, or a function of the request called
+once per page view, as below, where the env moves under `env`. Helpers and partials come from the
+Handlebars environment you pass; create it with `Handlebars.create()`, so they stay out of the
+global `Handlebars` of the app:
+
+```typescript
+import Handlebars from "handlebars"
+import { guidePlugin, HandlebarsGuidePreprocessor } from "@cutticat/payload-guide"
+
+const handlebars = Handlebars.create()
+
+handlebars.registerHelper("bytes", (value: number, options: Handlebars.HelperOptions) =>
+  formatBytes(value, options.data.section.language)
+)
+
+guidePlugin({
+  dirs,
+  preprocessor: new HandlebarsGuidePreprocessor({
+    handlebars,
+    data: ({ req }) => ({ env: process.env, media: config.media, user: req.user }),
+  }),
+})
+```
+
+```markdown
+{{#if env.SHOP_ENABLED}}Orders are in the Orders collection.{{/if}}
+A file can be up to {{bytes media.maxFileSize}}.
+```
+
+- **Defaults** (`HandlebarsGuidePreprocessor.defaultCompileOptions`): output is not HTML-escaped,
+  since it is Markdown, so `&` in a URL stays `&`; strict mode makes a missing path or helper a
+  problem instead of an empty string. Helper arguments may miss, so `{{#if env.SHOP_ENABLED}}`
+  works without the variable
+- **`compileOptions`** go to `compile` on top of the defaults: `{ preventIndent: true }` for
+  partials inside lists keeps both, `{ strict: false }` gives empty strings back
+- **Helpers** get `@section`, the section as the reader returned it, and `@field`: `title`,
+  `summary` or `body`. A helper that formats by locale takes `options.data.section.language`
+- **Errors**: a field that fails stays as it is and goes to the log with the other problems. An
+  error from the `data` function is a bug in code and fails the page
+- **Speed**: a template compiles once per text, so only the first view after an edit pays for it
+- **Install**: `handlebars` is a dependency of the plugin; add it to yours to create the
+  environment
 
 ### Languages
 
@@ -346,7 +398,7 @@ Each type has a zod schema next to it: `PluginAccessSchema`, `AccessRuleSchema` 
 | --- | --- |
 | `GuideSection` | A section in one language: id, title, order, body |
 | `Guide` | What a reader returns: sections and problems |
-| `GuideProblem` | Something a reader skipped, with its source |
+| `GuideProblem` | Something the reader or the preprocessor skipped, with its source |
 | `GuideSectionIdSchema` | Zod schema of a section id |
 | `guideSectionAnchor(id)` | Page anchor of a section: `cutticat-guide-<id>` |
 | `selectSections(sections, options)` | Sections of one language with fallback, in page order |
@@ -358,6 +410,8 @@ Each type has a zod schema next to it: `PluginAccessSchema`, `AccessRuleSchema` 
 | `FindFilesInDir` | `find` of the files reader, from `@cutticat/fs-extras` |
 | `GuidePreprocessor`, `GuidePreprocessContext` | What changes section text before rendering; its `{ req }` |
 | `VariablesGuidePreprocessor` | Fills in `{{ NAME }}`; options `VariablesGuidePreprocessorOptions` |
+| `HandlebarsGuidePreprocessor` | Runs text through Handlebars; options `HandlebarsGuidePreprocessorOptions` |
+| `HandlebarsGuideData`, `HandlebarsGuideDataProvider` | Data of the templates; it or a function of `{ req }` |
 | `GuideRenderer`, `MarkdownGuideRenderer` | How a body turns into a tree; the GFM renderer |
 | `GuideElements` | Guide elements of the tree and their properties |
 | `GuideRenderContext`, `guideRenderContext` | Per-request input of a renderer; built from an admin page |

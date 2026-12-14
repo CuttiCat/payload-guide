@@ -28,7 +28,9 @@ Open [http://localhost:3000/admin](http://localhost:3000/admin) and sign in:
 Open **Guide** in the sidebar. Content lives in `guides/template/` (as a template would ship it)
 and `guides/site/` (as a site built from it adds and replaces sections). Edit a file and reload the
 page. Switch the admin language in account settings to see the Russian sections; any other
-language falls back to English.
+language falls back to English. Sections are Handlebars templates: `{{ env.SITE_URL }}` in
+`start.md` and the `bytes` helper in the site `media.md`, set up in
+`src/payload/plugins/guide.ts`.
 
 The app loads the plugin from `packages/plugin/dist` as an injected copy. Rebuild the plugin after
 you change `lib/`, then restart Next.

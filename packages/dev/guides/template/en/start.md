@@ -7,7 +7,7 @@ order: 10
 In the admin panel you change the site texts, logos and pictures. No code is needed: saved
 changes appear on the site.
 
-The admin panel of this site opens at `{{ SITE_URL }}/admin`.
+The admin panel of this site opens at `{{ env.SITE_URL }}/admin`.
 
 | What to do | Admin | Editor |
 | --- | --- | --- |

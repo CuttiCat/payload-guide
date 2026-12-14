@@ -44,8 +44,9 @@ Private Next.js + Payload 3 app. Layout matches other CuttiCat Payload sites (`s
 ## Configuration
 
 - **src/payload/config.ts** — seeds an admin and an editor on boot; plugin via
-  `src/payload/plugins/guide.ts` with `dirs: [guides/template, guides/site]` and
-  `access: { section: { users: isAdmin } }`
+  `src/payload/plugins/guide.ts` with `dirs: [guides/template, guides/site]`,
+  `access: { section: { users: isAdmin } }` and a `HandlebarsGuidePreprocessor` with a `bytes`
+  helper
 - **package.json** — `dependenciesMeta` injects `@cutticat/payload-guide`: with a plain workspace
   link the plugin and the playground resolve different copies of `@payloadcms/ui` (the plugin
   builds with TypeScript 7, the playground stays on TypeScript 6), the admin context is empty in

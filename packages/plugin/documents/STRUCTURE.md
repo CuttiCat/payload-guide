@@ -36,7 +36,8 @@ reaches the client bundle: the guide has no client components of its own and use
         `GuideSection`, its schema in `schemas.ts` (`GuideSectionIdSchema`). A type becomes
         such a folder once it has functions or schemas; `Guide` is a type only, so it stays a
         file
-      - `preprocessing/` — `GuidePreprocessor` and `VariablesGuidePreprocessor`
+      - `preprocessing/` — `GuidePreprocessor`, `VariablesGuidePreprocessor` and
+        `HandlebarsGuidePreprocessor`
       - `reading/` — `GuideReader` and `FrontmatterFilesGuideReader`
       - `rendering/` — `GuideRenderer`, `MarkdownGuideRenderer`, `GuideElements`;
         `GuideRenderContext/` holds the context type and `guideRenderContext`, laid out as a
@@ -101,7 +102,10 @@ reaches the client bundle: the guide has no client components of its own and use
 - **Preprocessing.** An optional `GuidePreprocessor` changes the text of a whole guide after
   reading: `View` calls it on what the reader returned, so its problems are logged with the
   reader's. `VariablesGuidePreprocessor` fills in `{{ NAME }}` from `process.env` or given
-  variables
+  variables. `HandlebarsGuidePreprocessor` runs Handlebars, strict and without escaping by
+  default, and caches compiled templates by text, keeping only the texts of the last call. Its
+  default data is `process.env`, as with variables, so a guide moves between the two without
+  edits
 - **Rendering.** A `GuideRenderer` turns a section into hast: standard elements plus the custom
   `guide-*` elements of `GuideElements`. `MarkdownGuideRenderer` applies the guide rules there
   (top-level alerts, button rows, relative admin links, access, footnote ids), so they are tested
