@@ -6,9 +6,9 @@ import { parseFrontmatter } from "@cutticat/frontmatter"
 import { type FindFilesInDir, findFilesByExtensions } from "@cutticat/fs-extras"
 import type { DeepReadonly } from "@cutticat/types"
 import { errorMessage } from "#/internal/errors.ts"
-import type { Guide } from "../Guide.ts"
 import type { GuideProblem } from "../GuideProblem/index.ts"
 import { type GuideSection, GuideSectionIdSchema } from "../GuideSection/index.ts"
+import type { Guide } from "../Guide.ts"
 import type { GuideReader, GuideReadOptions } from "./GuideReader.ts"
 
 // `find` in the options has this type, so a caller can name it without `@cutticat/fs-extras`

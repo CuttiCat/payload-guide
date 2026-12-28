@@ -1,7 +1,7 @@
 import type { DeepReadonly, FullyUndefinable } from "@cutticat/types"
-import type { Guide } from "../Guide.ts"
 import type { GuideProblem } from "../GuideProblem/index.ts"
 import type { GuideSection } from "../GuideSection/index.ts"
+import type { Guide } from "../Guide.ts"
 import type { GuidePreprocessor } from "./GuidePreprocessor.ts"
 
 /** Options for {@link VariablesGuidePreprocessor}. */

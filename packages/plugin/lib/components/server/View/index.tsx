@@ -1,9 +1,9 @@
 import { DefaultTemplate } from "@payloadcms/next/templates"
 import { Gutter, SetStepNav } from "@payloadcms/ui"
+import type { Root } from "hast"
 import { notFound, redirect } from "next/navigation.js"
 import type { AdminViewServerProps, PayloadRequest } from "payload"
 import { formatAdminURL } from "payload/shared"
-import type { Root } from "hast"
 import type { FC, ReactElement } from "react"
 import type { DeepReadonly } from "@cutticat/types"
 import {
@@ -14,12 +14,12 @@ import {
   guideSectionAnchor,
   selectSections,
 } from "#/core/index.ts"
+import { errorMessage } from "#/internal/errors.ts"
 import { canReadGuide, canReadSection } from "#/plugin/access/index.ts"
-import { guideTranslations } from "#/plugin/i18n/index.ts"
-import { readPluginOptions } from "#/plugin/options/index.ts"
 import { consistencyProblems } from "#/plugin/consistency.ts"
 import { viewKey, viewPath } from "#/plugin/constants.ts"
-import { errorMessage } from "#/internal/errors.ts"
+import { guideTranslations } from "#/plugin/i18n/index.ts"
+import { readPluginOptions } from "#/plugin/options/index.ts"
 import { GuideSectionContent } from "../GuideSectionContent/index.tsx"
 import "./index.css"
 

@@ -1,9 +1,9 @@
 import Handlebars from "handlebars"
 import type { DeepReadonly, FullyUndefinable } from "@cutticat/types"
 import { errorMessage } from "#/internal/errors.ts"
-import type { Guide } from "../Guide.ts"
 import type { GuideProblem } from "../GuideProblem/index.ts"
 import type { GuideSection } from "../GuideSection/index.ts"
+import type { Guide } from "../Guide.ts"
 import type { GuidePreprocessContext, GuidePreprocessor } from "./GuidePreprocessor.ts"
 import type { VariablesGuidePreprocessor } from "./VariablesGuidePreprocessor.ts"
 

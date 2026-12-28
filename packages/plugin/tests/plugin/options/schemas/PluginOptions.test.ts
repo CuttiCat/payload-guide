@@ -16,8 +16,8 @@ import type {
 } from "#/plugin/access/index.ts"
 import {
   type PluginOptions,
-  type SanitizedPluginOptions,
   PluginOptionsSchema,
+  type SanitizedPluginOptions,
 } from "#/plugin/options/schemas/PluginOptions.ts"
 import { temporaryGuide } from "#tests/fixtures/temporary.ts"
 

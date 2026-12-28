@@ -4,8 +4,8 @@ import type { DeepReadonly } from "@cutticat/types"
 import { slug } from "../constants.ts"
 import {
   type PluginOptions,
-  type SanitizedPluginOptions,
   PluginOptionsSchema,
+  type SanitizedPluginOptions,
 } from "./schemas/index.ts"
 
 /**

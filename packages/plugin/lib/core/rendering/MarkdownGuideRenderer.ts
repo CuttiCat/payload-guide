@@ -9,8 +9,8 @@ import remarkParse from "remark-parse"
 import { unified } from "unified"
 import { SKIP, visit } from "unist-util-visit"
 import { type GuideSection, guideSectionAnchor } from "../GuideSection/index.ts"
-import type { GuideElements } from "./GuideElements.ts"
 import type { GuideRenderContext } from "./GuideRenderContext/index.ts"
+import type { GuideElements } from "./GuideElements.ts"
 import type { GuideRenderer } from "./GuideRenderer.ts"
 
 /**
